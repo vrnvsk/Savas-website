@@ -359,6 +359,39 @@
   .prod li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:#CFE0E0}
   .prod li::before{content:"✓";flex:none;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(100,160,200,.16);color:var(--teal-bright);margin-top:1px}
   .prod-cta{margin-top:auto;padding-top:28px}
+  .prod-live{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-d);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+  .prod-live-k{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
+  .prod-live-v{font-family:var(--font-display);font-weight:600;font-size:15.5px;color:#fff}
+  .prod-live-v + .prod-live-v::before{content:"·";margin-right:18px;color:var(--teal-bright)}
+  /* client stories */
+  .stories-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-top:72px}
+  .stories-head h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;max-width:22ch}
+  .stories-head p{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:46ch}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+  .story{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 30px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .story-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .story-mark{font-family:var(--font-display);font-size:64px;line-height:.6;color:var(--teal-bright);height:28px}
+  .story-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal-deep);background:rgba(100,160,200,.12);border-radius:999px;padding:6px 11px}
+  .story blockquote{margin:14px 0 0;font-family:var(--font-display);font-size:19px;line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+  .story-wins{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+  .story-wins li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+  .story-wins li::before{content:"↗";flex:none;font-weight:700;color:var(--teal)}
+  .story-who{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:14px}
+  .story-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px}
+  .story-who .story-av{color:#fff}
+  .story-who b{display:block;font-family:var(--font-display);font-size:16px;color:var(--ink)}
+  .story-who span{font-size:13.5px;color:var(--muted)}
+  .care{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+  .care li{padding:22px 22px;border-left:1px solid var(--line)}
+  .care li:first-child{border-left:0}
+  .care b{display:block;font-family:var(--font-display);font-size:16px;color:var(--ink);margin-bottom:6px}
+  .care span{font-size:14px;line-height:1.5;color:var(--muted)}
+  @media(max-width:980px){
+    .story-grid{grid-template-columns:1fr}
+    .care{grid-template-columns:1fr 1fr}
+    .care li:nth-child(3){border-left:0}
+    .care li:nth-child(n+3){border-top:1px solid var(--line)}
+  }
   .link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;color:var(--teal-deep);min-height:44px;transition:gap .2s,color .2s}
   .link-arrow:hover{gap:12px;color:var(--ink)}
 
@@ -567,14 +600,16 @@
     .chips::-webkit-scrollbar{display:none}
     .chips b{flex:none;font-size:12px}
 
-    /* swipe carousels */
-    .swipe-hint{display:flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .swipe-hint span{color:var(--teal-bright);font-size:14px}
-    .svc-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:14px -20px 0;padding:4px 20px 10px;scrollbar-width:none}
-    .svc-grid::-webkit-scrollbar{display:none}
-    .svc{flex:0 0 84%;scroll-snap-align:start}
+    /* what we build: stacked. Featured AI card full width, the rest as compact icon rows
+       (no swipe row, so short cards no longer stretch to the AI card's height) */
+    .svc-grid,.svc-grid.bento{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
     .svc:hover{transform:none;box-shadow:none}
     .svc{padding:24px 20px 22px}
+    .bento .svc:not(.svc-feature):not(.svc-cta){display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start;padding:20px 18px}
+    .bento .svc:not(.svc-feature):not(.svc-cta) .mod-ic{grid-row:1 / span 3;margin-bottom:0}
+    .bento .svc:not(.svc-feature):not(.svc-cta) > :not(.mod-ic){grid-column:2}
+    .bento .svc:not(.svc-feature):not(.svc-cta) h3{font-size:18px;margin:2px 0 6px}
+    .bento .svc:not(.svc-feature):not(.svc-cta) .ex{padding-top:10px;font-size:10.5px}
 
     /* before / after */
     .shift-grid{margin-top:30px;gap:14px}
@@ -595,6 +630,16 @@
     .prod li{font-size:14.5px}
     .prod-cta{padding-top:24px}
     .prod.flag .prod-cta .btn{width:100%;justify-content:center}
+    .prod-live{margin-top:20px;padding-top:16px}
+    .prod-live-v + .prod-live-v::before{margin-right:10px}
+    .stories-head{margin-top:48px}
+    .story-grid{gap:14px;margin-top:22px}
+    .story{padding:24px 20px}
+    .story blockquote{font-size:17px}
+    .care{grid-template-columns:1fr}
+    .care li,.care li:nth-child(3){border-left:0}
+    .care li + li{border-top:1px solid var(--line)}
+    .care li{padding:18px 20px}
 
     /* brief: full-width, form straight after the intro */
     .brief-sec{padding:0}
@@ -633,11 +678,12 @@
     .flow-step h3{font-size:19px;margin:9px 0 6px}
     .flow-step p{font-size:14.5px}
     .who-tabs{margin-top:28px}
-    .who-tablist{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
-    .who-tablist::-webkit-scrollbar{display:none}
-    .who-tab{flex:none;padding:12px 16px;border-radius:12px}
-    .tab-k{font-size:10.5px}
-    .tab-t{font-size:15px;white-space:nowrap}
+    /* segmented control: three equal segments that always fit the screen, no sideways scroll */
+    .who-tablist{grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px}
+    .who-tab{border:0;background:transparent;border-radius:10px;padding:13px 4px;align-items:center;justify-content:center;text-align:center}
+    .who-tab:hover{border-color:transparent}
+    .tab-k{font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+    .tab-t{display:none}
     .who-panel{padding:24px 20px;gap:22px;margin-top:12px}
     .wp-intro h3{font-size:22px}
     .wp-intro p{font-size:15px}
@@ -648,6 +694,41 @@
     .principles{grid-template-columns:1fr;gap:20px}
     .principles li,.principles li:nth-child(3){padding:0;border-left:0}
     .principles li + li{border-left:0}
+
+    /* ---- mobile polish pass ---- */
+    /* hero: pull the section end up to the diagram (the SVG has empty space under its last nodes) */
+    .system{margin:6px auto -34px}
+    .hero-foot{font-size:12px}
+
+    /* what we build: tighter "not sure" card, readable tags */
+    .svc-cta{padding:20px;gap:4px}
+    .bento .svc:not(.svc-feature):not(.svc-cta) .ex{font-size:11px}
+
+    /* products: "live at" as label + wrapped names; no stray separators */
+    .prod-live{gap:8px 16px}
+    .prod-live-k{flex-basis:100%}
+    .prod-live-v{font-size:15px;display:inline-flex;align-items:center;gap:8px}
+    .prod-live-v::before,.prod-live-v + .prod-live-v::before{content:"";margin:0;width:6px;height:6px;border-radius:50%;background:var(--teal-bright)}
+    .prod.next .prod-cta{padding-top:14px}
+
+    /* client stories: who said it first, then modules, quote, outcomes */
+    .story-who{order:-2;margin:0 0 14px;padding:0}
+    .story-top{order:-1}
+    .story-mark{display:none}
+    .story-tag{font-size:10.5px;line-height:1.5;padding:5px 10px}
+    .story blockquote{margin-top:14px;font-size:17px;line-height:1.55}
+    .story-wins{margin-top:18px;padding-top:16px}
+
+    /* brief form: larger, brighter labels */
+    .fld label,.fld legend{font-size:12px;color:#C3CBD6}
+
+    /* mobile menu: full-width rows, darker text, clear divider, full-width CTA */
+    .nav-links.open{align-items:stretch;gap:0;padding:6px 20px 20px;box-shadow:0 24px 40px -18px rgba(14,19,32,.55)}
+    .nav-links.open a{padding:15px 0;font-size:17px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+    .nav-links.open a.nav-cta{margin-top:16px;padding:15px 19px;text-align:center;border-bottom:0}
+
+    /* footer: long list on the left, short lists stacked on the right */
+    .foot-col:first-child{grid-row:span 2}
   }
 </style>
 </head>
@@ -676,9 +757,9 @@
 <section class="hero" id="top" style="padding:0">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow on-dark">Savas AI · Custom software studio</span>
-      <h1>Bring us the problem. <em>We'll build the software.</em></h1>
-      <p class="hero-sub">Savas AI designs and builds custom web apps, mobile apps and AI tools for businesses that have outgrown spreadsheets, WhatsApp groups and off-the-shelf software. Tell us what's slowing you down. We'll turn it into a system that runs your business.</p>
+      <span class="eyebrow on-dark">Savas AI · Your technology partner</span>
+      <h1>Real problems. <em>Fixed in software.</em></h1>
+      <p class="hero-sub">We work with growing businesses to turn everyday bottlenecks into reliable digital systems, from a single automation to a complete platform. You describe the challenge in plain words; we handle the design, engineering and technical guidance from start to launch.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#brief">Describe your problem
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -874,12 +955,12 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Our products</span>
-      <h2>We don't just build for clients. We ship our own.</h2>
-      <p>InnSync comes from the same team that will build your software. It's proof we can take a real business problem all the way to working software.</p>
+      <h2>Proven in production. Trusted by our clients.</h2>
+      <p>InnSync runs live hotel operations every day, every booking, every bill, every rate change. It's built and supported by the same team that will build your software.</p>
     </div>
     <div class="prod-grid">
       <article class="prod flag reveal">
-        <span class="status">Travel &amp; hospitality · V1</span>
+        <span class="status">Travel &amp; hospitality · Live</span>
         <h3>InnSync</h3>
         <p>The hotel operating system. One live platform behind the front desk, outlets, OTAs and agents, so every booking, charge and rate change reconciles the second it happens.</p>
         <div class="prod-mods">
@@ -891,6 +972,11 @@
           <li>GST-ready billing and UPI payments, built for India</li>
           <li>Run multiple properties from one login</li>
         </ul>
+        <div class="prod-live">
+          <span class="prod-live-k">Live at</span>
+          <span class="prod-live-v">Mount View Pristine</span>
+          <span class="prod-live-v">Hotel Delamour</span>
+        </div>
         <div class="prod-cta">
           <a class="btn btn-primary js-prefill" href="#brief" data-industry="Travel &amp; hospitality" data-text="I'd like a demo of InnSync for my property.">Book an InnSync demo</a>
         </div>
@@ -904,6 +990,53 @@
         </div>
       </article>
     </div>
+
+    <!-- CLIENT STORIES
+         DRAFT quotes: send each to the client for approval (and real name/role) before going live. -->
+    <div class="stories-head reveal">
+      <h3>What our clients say about working with us.</h3>
+      <p>We don't hand over software and disappear. We onboard your team, stay on call, and keep improving the product as your business changes.</p>
+    </div>
+    <div class="story-grid">
+      <figure class="story reveal">
+        <div class="story-top">
+          <span class="story-mark" aria-hidden="true">“</span>
+          <span class="story-tag">InnSync · PMS · POS · Channel manager</span>
+        </div>
+        <blockquote>Before InnSync we were juggling OTA extranets, a billing register and WhatsApp. Now the front desk, restaurant and online bookings all run from one screen. The Savas team understood how our property actually works and built around it.</blockquote>
+        <ul class="story-wins">
+          <li>No more double bookings across OTAs</li>
+          <li>Restaurant bills post straight to the guest's room</li>
+          <li>Owner sees occupancy and revenue live, from anywhere</li>
+        </ul>
+        <figcaption class="story-who">
+          <span class="story-av" aria-hidden="true">MV</span>
+          <span><b>Mount View Pristine</b><span>Management team</span></span>
+        </figcaption>
+      </figure>
+      <figure class="story reveal">
+        <div class="story-top">
+          <span class="story-mark" aria-hidden="true">“</span>
+          <span class="story-tag">InnSync · PMS · Billing · Mobile app</span>
+        </div>
+        <blockquote>What stood out was the support. Every request we raised was picked up quickly, and the system kept getting better after launch. Check-ins are faster, GST billing is effortless, and our staff picked it up within days.</blockquote>
+        <ul class="story-wins">
+          <li>Faster check-in and check-out at the front desk</li>
+          <li>GST-ready invoices generated in a click</li>
+          <li>Staff trained and productive within the first week</li>
+        </ul>
+        <figcaption class="story-who">
+          <span class="story-av" aria-hidden="true">HD</span>
+          <span><b>Hotel Delamour</b><span>Management team</span></span>
+        </figcaption>
+      </figure>
+    </div>
+    <ul class="care reveal" aria-label="How we look after clients">
+      <li><b>Onsite onboarding</b><span>We set up, migrate your data and train your staff.</span></li>
+      <li><b>Direct line to the team</b><span>You talk to the people who built it, not a ticket queue.</span></li>
+      <li><b>Continuous updates</b><span>New features and fixes shipped as your needs evolve.</span></li>
+      <li><b>Built around feedback</b><span>Client requests shape what we build next.</span></li>
+    </ul>
   </div>
 </section>
 
