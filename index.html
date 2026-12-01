@@ -359,6 +359,15 @@
   .prod li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:#CFE0E0}
   .prod li::before{content:"✓";flex:none;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(100,160,200,.16);color:var(--teal-bright);margin-top:1px}
   .prod-cta{margin-top:auto;padding-top:28px}
+  /* "What InnSync proves" card */
+  .prod.proof{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .prod.proof h3{font-size:clamp(22px,2.2vw,27px);line-height:1.2;letter-spacing:-.02em}
+  .proof-list{list-style:none;margin-top:22px;display:grid;gap:0;border-top:1px solid var(--line)}
+  .prod .proof-list li{display:block;color:var(--ink);padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .prod .proof-list li::before{content:none}
+  .proof-list b{display:block;font-family:var(--font-display);font-size:16px;color:var(--ink)}
+  .proof-list span{display:block;margin-top:2px;color:var(--muted);line-height:1.45}
+  .prod.proof .prod-cta{padding-top:22px}
   .prod-live{margin-top:26px;padding-top:20px;border-top:1px solid var(--line-d);display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
   .prod-live-k{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
   .prod-live-v{font-family:var(--font-display);font-weight:600;font-size:15.5px;color:#fff}
@@ -372,7 +381,10 @@
   .story-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .story-mark{font-family:var(--font-display);font-size:64px;line-height:.6;color:var(--teal-bright);height:28px}
   .story-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--teal-deep);background:rgba(100,160,200,.12);border-radius:999px;padding:6px 11px}
-  .story blockquote{margin:14px 0 0;font-family:var(--font-display);font-size:19px;line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+  .story blockquote{margin:16px 0 0;padding-left:18px;border-left:3px solid var(--teal-bright);font-family:var(--font-display);font-size:19px;line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+  .story blockquote::before{content:"\201C";color:var(--teal-bright);font-weight:700;margin-right:2px}
+  .story blockquote::after{content:"\201D";color:var(--teal-bright);font-weight:700;margin-left:2px}
+  .story-mark{display:none}
   .story-wins{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
   .story-wins li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:var(--muted)}
   .story-wins li::before{content:"↗";flex:none;font-weight:700;color:var(--teal)}
@@ -716,7 +728,7 @@
     .story-top{order:-1}
     .story-mark{display:none}
     .story-tag{font-size:10.5px;line-height:1.5;padding:5px 10px}
-    .story blockquote{margin-top:14px;font-size:17px;line-height:1.55}
+    .story blockquote{margin-top:14px;padding-left:14px;font-size:17px;line-height:1.55}
     .story-wins{margin-top:18px;padding-top:16px}
 
     /* brief form: larger, brighter labels */
@@ -981,12 +993,18 @@
           <a class="btn btn-primary js-prefill" href="#brief" data-industry="Travel &amp; hospitality" data-text="I'd like a demo of InnSync for my property.">Book an InnSync demo</a>
         </div>
       </article>
-      <article class="prod next reveal">
-        <span class="status next">Your idea · Next</span>
-        <h3>Your product here</h3>
-        <p>Have an idea for a product, or a process that should be software? We'll help you scope it, build it and launch it.</p>
+      <article class="prod proof reveal">
+        <span class="status">What InnSync proves</span>
+        <h3>Built once. Proven daily. Ready for your business.</h3>
+        <p>The same building blocks that run live hotels every day go into the software we build for other industries.</p>
+        <ul class="proof-list">
+          <li><b>Billing &amp; payments</b><span>GST invoicing and UPI, reconciled live</span></li>
+          <li><b>Real-time integrations</b><span>OTAs, WhatsApp and accounting tools kept in sync</span></li>
+          <li><b>Web + mobile, one backend</b><span>Dashboards and apps working off the same live data</span></li>
+          <li><b>Roles &amp; multiple locations</b><span>The right access for every user, across every site</span></li>
+        </ul>
         <div class="prod-cta">
-          <a class="link-arrow js-prefill" href="#brief" data-industry="Startup / new product" data-text="I have a product idea I'd like to build: ">Pitch us your idea <span aria-hidden="true">→</span></a>
+          <a class="link-arrow js-prefill" href="#brief" data-text="I'd like something similar to InnSync for my industry: ">Need something similar for your industry? <span aria-hidden="true">→</span></a>
         </div>
       </article>
     </div>
