@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>innSync Feedback Form</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, one-tap staff survey
+   IDEA the guest comment card left at a hill-station front desk, made digital
+   PICTURE the form itself, under a slim mountain-ridge band at dawn
+   COLOUR AND TYPE snow white, slate ridge #1d3a4a, sunrise orange accent; Schibsted Grotesk
+   LAYOUT one centred column up to 760px, sticky progress, sections as quiet panels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a21);--ink:light-dark(#14232c,#e9eff2);--mute:light-dark(#56666f,#9aabb4);--line:light-dark(#d7e0e5,#2a3a44);--panel:light-dark(#f4f7f8,#15232c);--sel:light-dark(#1d3a4a,#d6e8f0);--selink:light-dark(#ffffff,#0f1a21);--acc:#e8643a;--accd:light-dark(#c94e27,#f08259);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.top{position:relative;background:linear-gradient(#17303d,#2c5568 70%,#e9a27f);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 0;overflow:hidden}
+.top .in{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-bottom:clamp(90px,14vw,150px)}
+.top h1{font-size:clamp(32px,5.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.top p{margin:0;max-width:56ch;color:#e3eef3;font-size:17px}
+.top .who{font-weight:700;color:#fff;margin-bottom:10px;font-size:15px}
+.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(90px,16vw,170px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.track{flex:1;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+.count{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+main{padding:24px max(5vw,16px) 64px}
+.wrap{max-width:760px;margin:0 auto}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.sec h2{font-size:22px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.sec>.hint{margin:0 0 6px}
+.hint{color:var(--mute);font-size:15px;margin:2px 0 0}
+.q{border:0;margin:0;padding:18px 0 0;min-inline-size:0}
+.q+.q{border-top:1px solid var(--line);margin-top:18px}
+.ql{display:block;font-weight:700;font-size:17px;line-height:1.35;padding:0;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{position:relative;cursor:pointer}
+.pill input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);font-size:16px;line-height:1.2;transition:background .15s,border-color .15s}
+.pill:hover span{border-color:var(--mute)}
+.pill input:checked+span{background:var(--sel);border-color:var(--sel);color:var(--selink);font-weight:500}
+.pill input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 16px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.rl{font-size:16px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px}
+textarea{resize:vertical;min-height:88px}
+input[type=text]:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);border-color:var(--acc)}
+.follow{margin-left:14px;padding-left:16px;border-left:3px solid var(--acc)}
+.q.follow+.q{margin-top:18px}
+.err{color:var(--accd);font-size:15px;margin:8px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:17px;font-weight:700;min-height:50px;padding:12px 26px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn:hover{background:var(--accd)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:500;font-size:16px}
+.btn.ghost:hover{border-color:var(--mute);background:var(--panel)}
+.status{font-size:15px;color:var(--mute)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.done{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,36px);margin-bottom:18px}
+.done h2{font-size:28px;margin:0 0 6px;color:var(--ok);letter-spacing:-.01em}
+.done p{margin:0 0 16px}
+#results h2{font-size:26px;margin:28px 0 4px}
+.tally{margin:14px 0 0}
+.tq{font-weight:700;margin:16px 0 6px;font-size:15px}
+.tr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.tb{height:12px;border-radius:3px;background:var(--line)}
+.tb i{display:block;height:100%;border-radius:3px;background:var(--sel)}
+.tn{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.follow{margin-left:0;padding-left:12px}.tr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2em}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="who">Mount View Pristine · innSync</div>
+    <h1>How is innSync working for your team?</h1>
+    <p>Quick check-in on POS, PMS and the mobile app. Most questions are one tap, and the comment boxes are optional. Takes about 5 minutes.</p>
+  </div>
+  <svg class="ridge" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="880" cy="118" r="46" fill="#f6c39f" opacity=".85"/>
+    <path d="M0 120 L120 70 L210 104 L330 38 L450 96 L560 52 L690 110 L820 60 L930 98 L1050 44 L1200 92 V170 H0Z" fill="#46707f" opacity=".55"/>
+    <path d="M330 38 L360 58 L345 60 L330 50 L316 62 L302 60Z M1050 44 L1078 62 L1062 64 L1050 56 L1036 66 L1024 63Z" fill="#fff" opacity=".8"/>
+    <path d="M0 140 L150 96 L260 128 L400 80 L520 124 L640 88 L780 132 L900 94 L1020 130 L1200 104 V170 H0Z" fill="#244452"/>
+    <path d="M0 170 V152 L200 132 L380 154 L560 128 L760 156 L960 134 L1200 150 V170Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<div class="bar"><div class="in">
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <span class="count" id="count">0 answered</span>
+</div></div>
+
+<main><div class="wrap">
+  <div class="note" id="note" hidden></div>
+  <div class="done" id="done" hidden>
+    <h2>Thank you, answers saved</h2>
+    <p id="doneText">Your answers reached the innSync team. You can come back to this link any time to change them.</p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="editBtn">Change my answers</button>
+    </div>
+  </div>
+  <form id="form" novalidate></form>
+</div></main>
+
+<script>
+{
+const Q=[
+ {h:'About you',items:[
+  {id:'name',t:'text',q:'Your name'},
+  {id:'role',t:'one',q:'Your role',o:['Front desk','Restaurant / POS','Manager','Housekeeping','Accounts','Owner']}
+ ]},
+ {h:'Mobile app and POS',p:'How POS feels day to day on the phone or tablet.',items:[
+  {id:'pos_daily',t:'one',q:'Do you use the innSync mobile app for POS orders every day?',o:['Yes','Sometimes','No']},
+  {id:'pos_slow',t:'one',q:'Does the POS feel slow or laggy at any point?',o:['Yes','Sometimes','No']},
+  {id:'pos_slow_where',t:'multi',q:'Where do you notice the slowness? Pick all that apply.',o:['Opening the app','Taking an order','Sending KOT','Generating the bill','Settling payment','Syncing with PMS'],show:['pos_slow','Yes|Sometimes']},
+  {id:'pos_slow_peak',t:'one',q:'Is it worse during peak hours?',o:['Yes','No','Not sure'],show:['pos_slow','Yes|Sometimes']},
+  {id:'pos_split',t:'one',q:'Is splitting a bill easy?',o:['Yes','No','Haven’t used it']},
+  {id:'pos_settle',t:'one',q:'Is payment settlement (cash, UPI, card) easy to complete?',o:['Yes','No','Haven’t used it']},
+  {id:'kot_how',t:'one',q:'How are KOTs handled right now?',o:['Printed from innSync','Shown on screen only','Written by hand','Mix of these']},
+  {id:'kot_ok',t:'one',q:'Do KOTs reach the kitchen correctly every time?',o:['Yes','Mostly','No']},
+  {id:'pos_note',t:'long',q:'Anything else about POS? (optional)'}
+ ]},
+ {h:'Refunds',items:[
+  {id:'ref_pos',t:'one',q:'Have you done a refund in POS?',o:['Yes','No']},
+  {id:'ref_pms',t:'one',q:'Have you done a refund in PMS?',o:['Yes','No']},
+  {id:'ref_easy',t:'one',q:'Was the refund easy to do?',o:['Yes','No'],show:['ref_pos|ref_pms','Yes']}
+ ]},
+ {h:'Staff and training',items:[
+  {id:'train_need',t:'one',q:'Does your team need more training on innSync?',o:['Yes','No']},
+  {id:'train_areas',t:'multi',q:'Which areas need training?',o:['POS','PMS bookings','Housekeeping','Reports','Staff tab'],show:['train_need','Yes']},
+  {id:'delay_cause',t:'one',q:'When service gets delayed, what is the main reason?',o:['Staff still learning the app','Peak-time rush','App is slow','Both training and rush','No delays']}
+ ]},
+ {h:'PMS features',p:'Tap one answer per feature.',items:[
+  {t:'grid',gl:'PMS',q:'How are these features working for you?',o:['Works well','Has issues','Not used yet'],rows:[['f_breakfast','Packed breakfast'],['f_split','Room split'],['f_group','Add room to group booking'],['f_hk','Housekeeping flow'],['f_cal','Calendar view']]},
+  {id:'f_note',t:'long',q:'If a feature has issues, what happens? (optional)'}
+ ]},
+ {h:'WhatsApp messages',p:'Is innSync sending these to guests over WhatsApp today?',items:[
+  {t:'grid',gl:'WhatsApp',q:'Sent through the WhatsApp integration?',o:['Yes','No','Not sure'],rows:[['wa_feedback','Feedback requests'],['wa_voucher','Booking vouchers'],['wa_invoice','Invoices / bills']]}
+ ]},
+ {h:'Other tabs',items:[
+  {id:'staff_att',t:'one',q:'Is the Staff tab used for attendance?',o:['Yes','No']},
+  {id:'staff_pay',t:'one',q:'Is the Staff tab used for payroll?',o:['Yes','No']},
+  {id:'tabs_other',t:'one',q:'Do you use any tab other than PMS, POS and Staff?',o:['Yes','No']},
+  {id:'tabs_which',t:'text',q:'Which tabs, and what for?',show:['tabs_other','Yes']}
+ ]},
+ {h:'Travel agent settlements',items:[
+  {id:'agent_how',t:'one',q:'How do you settle with travel agents today?',o:['Inside innSync','Excel / Google Sheet','Paper register','Another software','We don’t work with agents']},
+  {id:'agent_share',t:'one',q:'Can you share a sample of your agent settlement data so we can build it into innSync?',o:['Yes','No'],show:['agent_how','Inside innSync|Excel / Google Sheet|Paper register|Another software']},
+  {id:'agent_note',t:'long',q:'Anything we should know about how agents are paid? (optional)',show:['agent_how','Inside innSync|Excel / Google Sheet|Paper register|Another software']}
+ ]},
+ {h:'Last word',items:[
+  {id:'top_fix',t:'long',q:'If we could fix one thing next, what should it be? (optional)'}
+ ]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const form=$('#form'),note=$('#note'),done=$('#done');
+const items=[];Q.forEach(s=>s.items.forEach(it=>{if(it.t==='grid')it.rows.forEach(([id,l])=>items.push({id,t:'one',q:l,o:it.o,grid:it.q,gl:it.gl}));else items.push(it)}));
+const pills=(n,o,multi)=>`<div class="pills" role="${multi?'group':'radiogroup'}">${o.map(v=>`<label class="pill"><input type="${multi?'checkbox':'radio'}" name="${n}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('')}</div>`;
+const showA=it=>it.show?` data-show="${it.show[0]}" data-in="${esc(it.show[1])}" hidden`:'';
+const cls=it=>'q'+(it.show?' follow':'');
+function item(it){
+ if(it.t==='text'||it.t==='long')return `<div class="${cls(it)}" data-id="${it.id}"${showA(it)}><label class="ql" for="f_${it.id}">${esc(it.q)}</label>${it.t==='long'?`<textarea id="f_${it.id}" name="${it.id}" rows="3"></textarea>`:`<input type="text" id="f_${it.id}" name="${it.id}"${it.id==='name'?' autocomplete="name"':''}>`}${it.id==='name'?'<p class="err" id="nameErr" hidden>Please add your name so we know who answered.</p>':''}</div>`;
+ if(it.t==='grid')return `<fieldset class="q"><legend class="ql">${esc(it.q)}</legend>${it.rows.map(([id,l])=>`<div class="row" data-id="${id}"><span class="rl" id="l_${id}">${esc(l)}</span>${pills(id,it.o)}</div>`).join('')}</fieldset>`;
+ return `<fieldset class="${cls(it)}" data-id="${it.id}"${showA(it)}><legend class="ql">${esc(it.q)}</legend>${pills(it.id,it.o,it.t==='multi')}</fieldset>`;
+}
+form.innerHTML=Q.map(s=>`<section class="sec"><h2>${esc(s.h)}</h2>${s.p?`<p class="hint">${esc(s.p)}</p>`:''}${s.items.map(item).join('')}</section>`).join('')+
+ `<div class="actions"><button class="btn" type="submit" id="send">Submit answers</button><button class="btn ghost" type="button" id="copy">Copy answers as text</button><span class="status" id="status" role="status"></span></div><input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">`;
+
+let ans={};
+function read(){
+ const fd=new FormData(form);ans={};
+ for(const it of items){const v=it.t==='multi'?fd.getAll(it.id):(fd.get(it.id)||'').trim();if(v&&v.length)ans[it.id]=v}
+ form.querySelectorAll('[data-show]').forEach(el=>{
+  const ok=el.dataset.show.split('|').some(k=>[].concat(ans[k]||[]).some(x=>el.dataset.in.split('|').includes(x)));
+  el.hidden=!ok;if(!ok)delete ans[el.dataset.id];
+ });
+ const vis=items.filter(it=>it.t!=='long'&&!(form.querySelector(`[data-id="${it.id}"]`)?.hidden));
+ const n=vis.filter(it=>ans[it.id]).length;
+ $('#fill').style.width=(vis.length?n/vis.length*100:0)+'%';
+ $('#count').textContent=`${n} of ${vis.length} answered`;
+}
+function fill(a){
+ form.reset();
+ for(const [k,v] of Object.entries(a||{})){
+  const vals=[].concat(v).map(String);
+  form.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=vals.includes(el.value);else el.value=vals[0]||''});
+ }
+ read();read();
+}
+form.addEventListener('change',read);form.addEventListener('input',read);
+read();
+
+const asText=()=>items.filter(it=>ans[it.id]).map(it=>`${it.grid?it.grid+' – ':''}${it.q}: ${[].concat(ans[it.id]).join(', ')}`).join('\n');
+$('#copy').addEventListener('click',async()=>{read();try{await navigator.clipboard.writeText('innSync feedback\n'+asText());$('#status').textContent='Copied. Paste it into WhatsApp or email to the innSync team.'}catch(e){$('#status').textContent='Copy was blocked by the browser.'}});
+
+// Paste the Web app URL from Google Apps Script (Deploy > New deployment) here:
+const ENDPOINT='https://script.google.com/macros/s/AKfycby_Bp0Rksg8iwcwRJ8ssr9oZPQlo-eURnkUz0kfimkNuc1H-7u5Xq_jQh3ACQl-MizR/exec';
+
+const KEY='innsync-feedback-v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+const saved=store.get();
+const rid=saved.id||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const showNote=t=>{note.textContent=t;note.hidden=false};
+const live=/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(ENDPOINT);
+if(!live)showNote('This form is not connected to the response sheet yet. You can still fill it in and use “Copy answers as text” to send it on WhatsApp.');
+
+if(saved.answers){fill(saved.answers);if(saved.sent){form.hidden=true;done.hidden=false;$('#doneText').textContent='You already sent your answers from this device. Tap below to review or change them.'}}
+form.addEventListener('input',()=>store.set({...store.get(),id:rid,answers:ans}));
+form.addEventListener('change',()=>store.set({...store.get(),id:rid,answers:ans}));
+
+const fields=()=>items.map(it=>({id:it.id,label:(it.gl?it.gl+': ':'')+it.q.replace(' (optional)','')}));
+const flat=()=>Object.fromEntries(Object.entries(ans).map(([k,v])=>[k,[].concat(v).join(', ')]));
+
+form.addEventListener('submit',async e=>{
+ e.preventDefault();read();
+ if(!ans.name){$('#nameErr').hidden=false;$('#f_name').focus();return}
+ $('#nameErr').hidden=true;
+ if(!live){note.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const b=$('#send');b.disabled=true;$('#status').textContent='Saving…';
+ try{
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:rid,answers:flat(),fields:fields(),hp:$('#hp').value})});
+  const j=await res.json().catch(()=>({ok:false}));
+  if(!res.ok||!j.ok)throw new Error(j.error||'save failed');
+  store.set({id:rid,answers:ans,sent:new Date().toISOString()});
+  $('#status').textContent='';form.hidden=true;done.hidden=false;$('#doneText').textContent='Your answers reached the innSync team. You can come back to this link on the same device to change them.';window.scrollTo({top:0,behavior:'smooth'});
+ }catch(err){$('#status').textContent='Could not save. Check your connection and try again, or use “Copy answers as text”.'}
+ b.disabled=false;
+});
+$('#editBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;form.scrollIntoView({behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
