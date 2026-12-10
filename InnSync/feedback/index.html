@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>innSync Feedback Form</title>
+<title>InnSync Feedback</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -21,7 +23,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Gro
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{position:relative;background:linear-gradient(#17303d,#2c5568 75%,#d99a7a);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);flex:none}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:680px;margin:0 auto;padding-bottom:26px;font-size:15px}
-.brand b{font-weight:800;letter-spacing:-.01em}
+.brand .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-.01em;color:#fff}
+.brand img{height:34px;width:auto;display:block}
+.brand .sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
 .brand span{color:#e3eef3;white-space:nowrap}
 .ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30px}
 .prog{height:5px;background:var(--panel);flex:none}
@@ -91,7 +95,9 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--acc)}
 button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 @media(max-width:600px){
 .brand{font-size:14px;padding-bottom:22px}
-.brand .x{display:none}
+.brand img{height:26px}
+.brand .logo{gap:10px;font-size:16px}
+.brand .sep{height:18px}
 main{justify-content:flex-start;padding-block:22px 28px}
 h1{font-size:32px}
 h2{font-size:25px}
@@ -123,7 +129,7 @@ textarea{min-height:120px}
 </head>
 <body>
 <header class="top gut">
-  <div class="brand"><b>Mount View Pristine<span class="x"> × innSync</span></b><span id="left"></span></div>
+  <div class="brand"><span class="logo"><img src="savas-logo-light.png" alt="Savas AI" width="714" height="179" style="width:auto"><i class="sep" aria-hidden="true"></i>InnSync</span><span id="left"></span></div>
   <svg class="ridge" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 22 L120 10 L240 20 L380 4 L520 18 L660 8 L800 21 L940 6 L1080 18 L1200 9 V30 H0Z" fill="#244452"/>
     <path d="M0 30 V26 L200 18 L400 27 L600 16 L800 28 L1000 19 L1200 26 V30Z" fill="var(--bg)"/>
@@ -228,7 +234,7 @@ function render(){
  if(screen==='welcome'){
   const n=v.length,resume=Object.keys(ans).length&&!saved.sent,sent=saved.sent;
   h=`<div class="card">${SUN}<h1>${sent?'Thanks again for your answers':'Quick check‑in on innSync'}</h1>
-  <p class="sub">${sent?'You already sent your answers from this device. You can look them over and change anything.':'Tell us how innSync is working at Mount View Pristine. Mostly one tap per question, and you can skip anything.'}</p>
+  <p class="sub">${sent?'You already sent your answers from this device. You can look them over and change anything.':'Tell us how InnSync is working for your team. Mostly one tap per question, and you can skip anything.'}</p>
   ${sent?'':`<div class="facts"><div><b>~3 min</b><span>start to finish</span></div><div><b>${n} taps</b><span>hardly any typing</span></div><div><b>Skip</b><span>any question</span></div></div>`}
   <div class="acts">${sent?'<button class="btn big" data-act="review">See my answers</button>':resume?'<button class="btn big" data-act="resume">Continue where I left off</button><button class="btn ghost" data-act="restart">Start over</button>':'<button class="btn big" data-act="start">Let’s go</button>'}</div></div>`;
  }else if(screen==='q'){
@@ -256,7 +262,7 @@ function render(){
   h=`<div class="card"><h2>Your answers</h2><p class="sub" style="margin:0">Tap any answer to change it.</p><ul class="rev">${v.map((c,i)=>{const a=c.t==='grid'?c.rows.map(([id,l])=>`${l}: ${ans[id]||'skipped'}`).join(' · '):[].concat(ans[c.id]||[]).join(', ');return `<li><button data-act="jump" data-i="${i}"><small>${esc(c.d||c.q)}</small><em class="${a?'':'skip'}">${esc(a||'Skipped')}</em><span class="ed">Change</span></button></li>`}).join('')}</ul>
   <div class="acts"><button class="btn big" data-act="send">Send answers</button></div>${err?`<p class="err">${esc(err)}</p>`:''}</div>`;
  }
- stage.innerHTML=h;
+ stage.innerHTML=h.replace(/innSync/g,'InnSync');
  const nm=$('#nm');if(nm)nm.textContent=(ans.name||'').split(' ')[0]||'team';
  dir='';
  if(screen==='q')syncNav(v[idx]);
@@ -308,7 +314,7 @@ stage.addEventListener('click',async e=>{
  else if(a==='review'){screen='review';err='';render()}
  else if(a==='jump'){idx=i;screen='q';render()}
  else if(a==='send')send();
- else if(a==='copy'){try{await navigator.clipboard.writeText('innSync feedback\n'+asText());b.textContent='Copied. Paste it into WhatsApp.'}catch(x){b.textContent='Copy was blocked'}}
+ else if(a==='copy'){try{await navigator.clipboard.writeText('InnSync feedback\n'+asText());b.textContent='Copied. Paste it into WhatsApp.'}catch(x){b.textContent='Copy was blocked'}}
 });
 nextBtn.addEventListener('click',()=>go(1));
 backBtn.addEventListener('click',()=>go(-1));
