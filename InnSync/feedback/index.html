@@ -146,7 +146,7 @@ const KEY='innsync-feedback-v1';
 // Question text (q) doubles as the Google Sheet column header: keep it stable.
 const Q=[
  {h:'About you',items:[
-  {id:'role',t:'one',q:'Your role',o:['Front desk','Restaurant / POS','Manager','Housekeeping','Accounts','Owner'],d:'First, what do you mostly work on?'}
+  {id:'role',t:'multi',q:'Your role',o:['Front desk','Restaurant / POS','Manager','Housekeeping','Accounts','Owner'],d:'First, which roles do you mostly work in?',s:'Pick all that apply.'}
  ]},
  {h:'POS',items:[
   {id:'pos_daily',t:'one',q:'Do you use the innSync mobile app for POS orders every day?',o:['Yes','Sometimes','No']},
