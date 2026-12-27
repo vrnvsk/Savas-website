@@ -410,6 +410,41 @@
   .prod li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:#CFE0E0}
   .prod li::before{content:"✓";flex:none;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(100,160,200,.16);color:var(--teal-bright);margin-top:1px}
   .prod-cta{margin-top:auto;padding-top:28px}
+  /* InnSync product tour video */
+  .tour{margin-top:22px;border-radius:18px;background:var(--ink);color:#fff;padding:36px 38px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"a v" "c v";grid-template-rows:1fr 1fr;gap:0 40px;position:relative;overflow:hidden}
+  .tour::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 320px at 0% 100%,rgba(100,160,200,.18),transparent 62%);pointer-events:none}
+  .tour > *{position:relative}
+  .tr-a{grid-area:a;align-self:end}.chap{grid-area:c}.tr-v{grid-area:v}
+  .tour .status{color:var(--teal-bright)}
+  .tr-a h3{font-size:clamp(24px,2.3vw,30px);margin:16px 0 10px;letter-spacing:-.02em}
+  .tr-a p{color:#C7D6D6;font-size:15.5px;line-height:1.6}
+  .chap{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-self:start}
+  .chap button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--line-d);border-radius:10px;color:#DCE6EE;font-family:var(--font-mono);font-size:12px;line-height:1.3;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+  .chap button span{color:var(--muted-d);flex:none}
+  .chap button:hover{border-color:rgba(255,255,255,.28)}
+  .chap button.on{border-color:var(--teal-bright);background:rgba(100,160,200,.16)}
+  .chap button.on span{color:var(--teal-bright)}
+  .chap button:focus-visible,.tr-b:focus-visible,.tr-big:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+  .tr-v{position:relative;align-self:center;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0E1320 url(assets/innsync-tour.jpg) center/cover;box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+  .tr-v video{display:block;width:100%;height:100%;object-fit:cover}
+  .tr-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(10,14,24,.8));opacity:0;transition:opacity .25s}
+  .tr-v:hover .tr-ctl,.tr-v:focus-within .tr-ctl,.tr-v.paused .tr-ctl{opacity:1}
+  .tr-b{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#fff;background:rgba(255,255,255,.14);transition:background .2s}
+  .tr-b:hover{background:rgba(255,255,255,.26)}
+  .tr-b svg{width:15px;height:15px;fill:currentColor}
+  .tr-b .st{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .tr-v .i-pl,.tr-v.paused .i-pa{display:none}.tr-v.paused .i-pl{display:block}
+  .tr-bar{flex:1;height:14px;display:flex;align-items:center;cursor:pointer}
+  .tr-bar b{display:block;width:100%;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+  .tr-bar i{display:block;height:100%;width:0;background:var(--teal-bright)}
+  .tr-t{font-family:var(--font-mono);font-size:11px;color:#fff;opacity:.8;flex:none}
+  .tr-big{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;display:none;place-items:center;background:#F5B04C;color:var(--ink);box-shadow:0 0 0 10px rgba(245,176,76,.25),0 18px 40px -10px rgba(0,0,0,.6);transition:transform .2s}
+  .tr-big:hover{transform:scale(1.06)}
+  .tr-big svg{width:26px;height:26px;fill:currentColor;margin-left:4px}
+  .tr-v.idle .tr-big{display:grid}.tr-v.idle .tr-ctl{opacity:0;pointer-events:none}
+  @media(hover:none){.tr-ctl{opacity:1}}
+  @media(max-width:980px){.tour{grid-template-columns:1fr;grid-template-areas:"a" "v" "c";grid-template-rows:auto}.tr-a{margin-bottom:20px}.chap{margin-top:14px}}
+  @media(max-width:680px){.tour{margin-top:14px;padding:28px 20px}.chap{grid-template-columns:1fr;gap:6px}.chap button{padding:9px 12px;font-size:11.5px}.tr-big{width:60px;height:60px}.tr-big svg{width:21px;height:21px}}
   /* "What InnSync proves" card */
   .prod.proof{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
   .prod.proof h3{font-size:clamp(22px,2.2vw,27px);line-height:1.2;letter-spacing:-.02em}
@@ -1062,6 +1097,24 @@
         </div>
       </article>
     </div>
+    <div class="tour reveal" id="tour">
+      <div class="tr-a">
+        <span class="status">Product tour · 0:36</span>
+        <h3>See InnSync run a hotel day.</h3>
+        <p>Real InnSync screens, sample data. Jump to any part.</p>
+      </div>
+      <div class="tr-v idle" id="tourBox">
+        <video id="tourV" muted playsinline loop preload="none" poster="assets/innsync-tour.jpg" aria-label="InnSync product tour, 36 seconds, no sound"></video>
+        <button class="tr-big" id="tourBig" type="button" aria-label="Play the InnSync tour"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+        <div class="tr-ctl">
+          <button class="tr-b" id="tourP" type="button" aria-label="Pause tour"><svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+          <div class="tr-bar" id="tourBar" aria-hidden="true"><b><i></i></b></div>
+          <span class="tr-t" id="tourT" aria-hidden="true">0:00</span>
+          <button class="tr-b" id="tourF" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path class="st" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+      <ol class="chap" id="chap" aria-label="Tour chapters"><li><button type="button" data-t="3"><span>0:03</span>Today at a glance</button></li><li><button type="button" data-t="7"><span>0:07</span>New booking with GST</button></li><li><button type="button" data-t="14"><span>0:14</span>Room rack</button></li><li><button type="button" data-t="19"><span>0:19</span>Restaurant</button></li><li><button type="button" data-t="24"><span>0:24</span>OTA rates</button></li><li><button type="button" data-t="29"><span>0:29</span>Owner's dashboard</button></li></ol>
+    </div>
 
     <!-- CLIENT STORIES
          DRAFT quotes: send each to the client for approval (and real name/role) before going live. -->
@@ -1489,4 +1542,39 @@
   updateLinks();
 </script>
 
+<script>
+(()=>{
+  const v=document.getElementById('tourV'); if(!v) return;
+  const box=document.getElementById('tourBox'), P=document.getElementById('tourP'), big=document.getElementById('tourBig'),
+        F=document.getElementById('tourF'), bar=document.getElementById('tourBar'), fill=bar.querySelector('i'),
+        T=document.getElementById('tourT'), chaps=[...document.querySelectorAll('#chap button')];
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src=matchMedia('(max-width:720px)').matches?'assets/innsync-tour-sm.mp4':'assets/innsync-tour.mp4';
+  let loaded=false, held=RM, inView=false;
+  const load=()=>{ if(!loaded){ v.src=src; loaded=true; } };
+  const play=()=>{ load(); box.classList.remove('idle'); const p=v.play(); if(p) p.catch(()=>box.classList.add('idle')); };
+  const ui=()=>{ box.classList.toggle('paused',v.paused&&!box.classList.contains('idle')); P.setAttribute('aria-label',v.paused?'Play tour':'Pause tour'); };
+  v.addEventListener('play',ui); v.addEventListener('pause',ui);
+  const fmt=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+  v.addEventListener('timeupdate',()=>{
+    const t=v.currentTime, d=v.duration||36;
+    fill.style.width=(t/d*100)+'%'; T.textContent=fmt(t);
+    let on=-1; chaps.forEach((c,i)=>{ if(t>=+c.dataset.t-.3) on=i; });
+    chaps.forEach((c,i)=>{ c.classList.toggle('on',i===on); c.toggleAttribute('aria-current',i===on); });
+  });
+  const seek=t=>{ held=false; load(); const go=()=>{ v.currentTime=t; play(); };
+    v.readyState>=1?go():v.addEventListener('loadedmetadata',go,{once:true}); if(!loaded||v.readyState<1) play(); };
+  chaps.forEach(c=>c.addEventListener('click',()=>seek(+c.dataset.t)));
+  bar.addEventListener('click',e=>{ const r=bar.getBoundingClientRect(); seek(Math.max(0,(e.clientX-r.left)/r.width)*(v.duration||36)); });
+  big.addEventListener('click',()=>{ held=false; play(); });
+  P.addEventListener('click',()=>{ if(v.paused){ held=false; play(); } else { held=true; v.pause(); } });
+  F.addEventListener('click',()=>{ held=false; play();
+    if(v.requestFullscreen) v.requestFullscreen().catch(()=>{}); else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+  document.addEventListener('fullscreenchange',()=>{ v.controls=document.fullscreenElement===v; });
+  new IntersectionObserver(es=>es.forEach(e=>{
+    inView=e.isIntersecting;
+    if(inView && !held) play(); else if(!inView && !v.paused) v.pause();
+  }),{threshold:.35}).observe(box);
+})();
+</script>
 </body></html>
